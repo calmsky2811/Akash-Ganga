@@ -328,7 +328,7 @@ summary { font-weight: 600; cursor: pointer; font-size: 0.95rem; }
     <h2>How it works</h2>
     <details open>
       <summary>1 · Data &amp; cleaning</summary>
-      <p>We start from NASA OMNI2 hourly measurements, 2010–2022 — 113,952 rows, verified against the archive checksum. Only physically impossible values are removed; real extremes are kept. Gaps of 3 h or less are linearly interpolated (0.13% of hours). From the raw parameters we derive log-density, log-temperature, dynamic pressure, expected temperature, and a proxy for the southward electric field that drives reconnection.</p>
+      <p>We start from NASA OMNI2 hourly measurements, 2010–2022 — 113,952 rows with no timestamp gaps. Only physically impossible values are removed; real extremes are kept. Gaps of 3 h or less are linearly interpolated (0.13% of hours). From the raw parameters we derive log-density, log-temperature, dynamic pressure, expected temperature, and a proxy for the southward electric field that drives reconnection.</p>
     </details>
     <details>
       <summary>2 · Five detectors, one vote</summary>
