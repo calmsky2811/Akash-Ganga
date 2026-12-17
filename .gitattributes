@@ -1,0 +1,4 @@
+data/raw/*.dat -text
+*.parquet binary
+*.csv.gz binary
+*.png binary

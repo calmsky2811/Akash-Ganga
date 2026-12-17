@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+data/external/icme_demo.csv
+data/external/truth_synthetic.csv
+docs/AUDIT.md
+docs/FINAL_RESULTS.md
+docs/VIVA.md
+docs/evidence/
+outputs_demo/
+data/raw_demo/
+data/processed_demo/

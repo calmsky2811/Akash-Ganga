@@ -1,0 +1,9 @@
+period: {start: "2010-01-01", end: "2012-12-31"}
+paths: {raw: data/raw_demo, external: data/external, processed: data/processed_demo, outputs: outputs_demo}
+split: {train: ["2010-01-01", "2011-06-30"], test: ["2011-07-01", "2012-12-31"]}
+events: {icme_csv: icme_demo.csv}
+ml:
+  lof: {n_neighbors: 500, fit_subsample: 12000}
+  mcd: {fit_subsample: 12000}
+  ae: {hidden: [16, 6, 16], max_iter: 120, fit_subsample: 12000}
+sanity_windows: []

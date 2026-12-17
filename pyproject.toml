@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heliowatch"
+version = "0.1.0"
+description = "Solar wind anomaly detection: statistics + ML, ICME/HSS/SIR classification, Dst geoeffectiveness"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "numpy", "scipy", "scikit-learn>=1.3", "pyarrow", "plotly", "pyyaml", "requests", "matplotlib", "lxml", "beautifulsoup4", "streamlit>=1.50", "markdown", "tabulate"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+heliowatch = "heliowatch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

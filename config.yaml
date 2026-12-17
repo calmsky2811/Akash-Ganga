@@ -1,0 +1,53 @@
+period: {start: "2010-01-01", end: "2022-12-31"}
+paths: {raw: data/raw, external: data/external, processed: data/processed, outputs: outputs}
+omni:
+  base_url: https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni
+  max_interp_gap_h: 3
+validity:
+  V: [200, 1500]
+  Np: [0.01, 150]
+  Tp: [1000, 5000000]
+  B: [0.1, 100]
+  Bz: [-100, 100]
+  Dst: [-800, 100]
+split:
+  train: ["2010-01-01", "2016-12-31"]
+  test: ["2017-01-01", "2022-12-31"]
+events: {icme_csv: icme_rc.csv}
+stats:
+  params: [V, logNp, logTp, B, Bz]
+  jump_params: [V, logNp, B]
+  window_h: 648
+  center: true
+  z_thr: 2.5
+  k_params: 2
+  jump_z_thr: 5.0
+  use_jump: true
+  use_bz_rule: true
+  bz_south_nT: -10.0
+intervals: {max_gap_h: 3, min_len_h: 3}
+ml:
+  models: [iforest, lof, mcd, ae]
+  contamination: 0.03
+  rolling_h: 6
+  seed: 42
+  iforest: {n_estimators: 300}
+  lof: {n_neighbors: 200, fit_subsample: 30000}
+  mcd: {fit_subsample: 30000}
+  ae: {hidden: [16, 6, 16], max_iter: 200, fit_subsample: 30000}
+ensemble: {members: [stats, iforest, lof, mcd, ae], vote_k: 2}
+evaluate: {pad_h: 12, dst_storm_nT: -50, dst_lag_h: 12, bootstrap: 1000, sweep_z: [2.5, 3.0, 3.5, 4.0, 5.0, 6.0]}
+classify:
+  shock_dV: 20.0
+  shock_ratio: 1.3
+  icme: {tp_ratio_max: 0.5, b_ratio_min: 1.5, relb_max: 0.25, dur_range: [6, 80]}
+  hss: {v_min: 500, dv_min: 100, np_ratio_max: 1.0, tp_ratio_min: 0.8, dur_min: 24}
+  sir: {np_peak_min: 2.0, b_ratio_min: 1.3, dv_min: 50}
+  min_score: 0.5
+  recur_days: 27
+  recur_tol_days: 2
+geomag: {bz_south_thr: -5.0, lag_h: 12, geoeff_nT: -50, classes: {weak: -30, moderate: -50, intense: -100}}
+sanity_windows:
+  - {name: storm_2012_03, start: "2012-03-07", end: "2012-03-12"}
+  - {name: stpatricks_2015, start: "2015-03-15", end: "2015-03-20"}
+  - {name: storm_2017_09, start: "2017-09-05", end: "2017-09-10"}
