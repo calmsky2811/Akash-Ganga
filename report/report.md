@@ -87,11 +87,27 @@ At 12 alarms/yr, `stats` and `mcd` tie on recall (0.333), with `mcd` slightly ah
 
 We manually reviewed the top-15 intervals by ensemble score. The tagger agreed on 11/15; all disagreements were hot shock-driven ICMEs mislabeled HSS — a known heuristic limitation. Agreement with Richardson–Cane: 45% of catalogue intervals overlap a listed ICME, the catalogue covers 61% of RC events, and among RC-overlapping intervals 64% are tagged ICME. Type counts are partially threshold-sensitive: ±20% perturbations of the classifier thresholds move up to ~±60 intervals across the SIR/CIR ↔ shock-driven-ICME boundary, while pure ICME and HSS counts are comparatively robust.
 
+Table 5.1 shows the five highest-scoring intervals — what a catalogue row actually contains. `n_detectors` is how many of the five detectors voted for the interval; `geoeffective` means the interval produced Dst ≤ −50 nT within its window plus a 12 h ring-current lag.
+
+| id | start (UTC) | end (UTC) | dur (h) | max V (km/s) | min Bz (nT) | min Dst (nT) | type | detectors |
+|---|---|---|---|---|---|---|---|---|
+| HW-2015062218 | 2015-06-22 18:00 | 2015-06-23 20:00 | 27 | 742 | −26.2 | −198 | HSS | 5/5 |
+| HW-2012061620 | 2012-06-16 20:00 | 2012-06-17 12:00 | 17 | 517 | −16.5 | −80 | ICME (shock-driven) | 5/5 |
+| HW-2017090721 | 2017-09-07 21:00 | 2017-09-08 17:00 | 21 | 817 | −24.2 | −148 | ICME (shock-driven) | 5/5 |
+| HW-2011092613 | 2011-09-26 13:00 | 2011-09-27 02:00 | 14 | 688 | −24.1 | −118 | ICME (shock-driven) | 5/5 |
+| HW-2011021802 | 2011-02-18 02:00 | 2011-02-19 10:00 | 33 | 678 | −5.0 | −32 | HSS | 5/5 |
+
 ![](../outputs/figures/geoeff_scatter.png)
 ![](../outputs/review/HW-2015031705_ICME_shock-driven.png)
 
 ### 5.4 Geoeffectiveness
 45% of catalogue intervals are geoeffective (156/346 produce a storm). By type: shock-driven ICME 60 %, HSS 46 %, ICME 43 %, SIR/CIR 35 %. A Mann–Whitney U test confirms ICMEs are significantly more geoeffective than SIR/CIR regions (p = 3.6e-6); the ICME–HSS difference is not significant. For what drives the storms, Spearman correlations against minimum Dst give: VBs ρ = −0.74, min Bz ρ = +0.71, hours of southward Bz ρ = −0.70, |B| ρ = −0.41, V ρ = −0.37, Pdyn ρ = −0.24. IMF orientation matters far more than ram pressure. Finally, all 29 gap-merged (≤ 6 h) Dst ≤ −100 nT storm episodes in the period overlap a catalogue interval — the deepest being −234 nT on 2015-03-17.
+
+Figure 5.2 shows three case studies — speed, density, field magnitude, southward field and Dst around each storm, with ensemble-flagged hours shaded and the −50 nT storm level marked. In each case the flagged interval brackets the storm main phase: a sharp speed rise, sustained southward Bz, then the Dst collapse a few hours later.
+
+![](../outputs/figures/case_stpatricks_2015.png)
+![](../outputs/figures/case_storm_2012_03.png)
+![](../outputs/figures/case_storm_2017_09.png)
 
 ### 5.5 Are these results better than chance?
 Dst storms cluster in active years, so a naive random baseline is biased. We therefore compared the catalogue against **B = 1,000 random interval sets** built from the exact observed duration multiset — once uniformly at random (Uniform null) and once preserving the observed count per calendar year (Year-stratified null, our primary test). Results are in `outputs/null/null_summary.csv` and `outputs/figures/null_baselines.png`. Significance is the one-sided empirical p-value
@@ -112,13 +128,33 @@ $$p \;=\; \frac{1 + \#\{\,b : s_b \ge s_{\mathrm{obs}}\,\}}{1 + B}, \qquad B = 1
 We also ran a 200-set tagger null to check whether the type labels mean anything. The ICME rules are strongly informative: ICME + shock-driven intervals make up 47.4% of the catalogue vs 5.8% under the null (p = 0.005). The SIR/CIR (39.3% vs 42.7%, p = 0.896) and HSS (10.7% vs 27.9%, p = 1.000) labels are **weakly informative** — random windows in active years attract those labels at equal or higher rates. We report this honestly rather than claim all six types are equally trustworthy.
 
 ## 6. Application
-A Streamlit explorer (`make app`) provides seven tabs — interactive Explorer with detector strips and an optional Richardson–Cane overlay, sortable Catalogue, Detector comparison, Geoeffectiveness scatter, per-interval Event detail, Alarm budgets, and Chance test — reading only the pipeline outputs. It loads in seconds on a laptop and runs fully offline after `heliowatch run`.
+Two interactive tools expose the results, and both read only the pipeline outputs — nothing is recomputed or hard-coded.
+
+The **Streamlit explorer** (`make app`) has seven tabs: an interactive Explorer showing all five solar-wind parameters with per-detector flag strips and an optional Richardson–Cane ICME overlay; a sortable Catalogue of all 346 intervals; Detector comparison metrics; a Geoeffectiveness scatter; per-interval Event detail with the case plot and the tagger's evidence; the Alarm budgets study; and the Chance test null results. It loads in seconds on a laptop and runs fully offline after `heliowatch run`.
+
+The **static site** (`make site` → `site/index.html`, ~10 MB, no server needed) presents the same results for anyone who just wants to look: an interactive timeline with preset storm windows, the matched-budget curves, the detector-agreement heatmap, the null-baseline table, the full filterable catalogue, a case gallery, and a plain-language methods section. It is deployed at https://calmsky2811.github.io/Akash-Ganga/site/.
 
 ## 7. Limitations
 Hourly resolution blurs shock ramps and sub-hourly structure · OMNI is propagated to the bow shock (timing uncertainty ~hours) · the ICME catalogue is incomplete, so recall and precision-proxy are lower bounds, not true scores · the rule tagger is heuristic (hot ICMEs can be mislabeled HSS) · thresholds were tuned on one 7-year period · Dst after ~2020 may be provisional · the 27-day recurrence flag has a high chance-coincidence rate at ~27 intervals/yr.
 
-## 8. Conclusions & future work
-*For catalogue building we use the ensemble (vote ≥ 2 of 5) because it is the balanced consensus detector.* At matched alarm budgets no single method dominates: `stats` leads at low budgets (12–20 int/yr), `mcd` wins decisively at B = 45/yr (test recall 0.842 [0.74, 0.93]), and `lof`/`mcd` post the highest hourly ranking quality (ROC-AUC 0.886/0.892 vs ensemble 0.868). The catalogue recalls ~58% of listed ICMEs at ~21 int/yr — a lower bound on true performance — and its geoeffective, intense-storm and ICME-overlap rates are 3.5×–8.2× above a year-stratified chance null (all p = 0.001). Geoeffectiveness is governed by southward IMF (VBs, Bz), and shock-driven ICMEs are the most reliably dangerous class.
+## 8. Conclusions, deliverables & future work
+
+**Verdict.** At matched alarm budgets no single detector dominates: `stats` leads at low budgets (12–20 alarms/yr), `mcd` wins decisively at B = 45/yr (test recall 0.842 [0.74, 0.93]), and `lof`/`mcd` post the highest hourly ranking quality (ROC-AUC 0.886/0.892 vs ensemble 0.868). For catalogue building we therefore use the ensemble (vote ≥ 2 of 5) — the balanced consensus detector. It recalls ~58% of listed ICMEs at ~21 alarms/yr, a lower bound on true performance, and its geoeffective, intense-storm and ICME-overlap rates are 3.5×–8.2× above a year-stratified chance null (all p = 0.001). Geoeffectiveness is governed by southward IMF (VBs, Bz); shock-driven ICMEs are the most reliably dangerous class.
+
+### 8.1 Deliverables map
+
+| # | Required deliverable | Where it lives |
+|---|---|---|
+| 1 | Python source code | `src/heliowatch/` (package), `scripts/` (analysis), `app/` (UI), `tests/` |
+| 2 | Processed dataset | `data/processed/omni_clean.parquet` and `omni_clean.csv.gz` (113,952 hourly rows) |
+| 3 | Statistical + ML results | `outputs/metrics_{train,test,all}.csv`, `outputs/tuning/`, `outputs/figures/` |
+| 4 | Catalogue of anomalous intervals | `outputs/catalogue.csv` — 346 classified intervals with evidence and scores |
+| 5 | Comparative analysis | §5.1–5.2, `outputs/budget/matched_budget.csv`, `outputs/budget/curves_*.csv` |
+| 6 | Scientific interpretation | §5.3–5.5, `outputs/review/` case plots, `docs/results.md` |
+| 7 | Final report | this document (`report/report.md` → `report/report.pdf`) |
+| 8 | Visualization tool (extra credit) | Streamlit explorer (`make app`) and self-contained `site/index.html`, live at https://calmsky2811.github.io/Akash-Ganga/site/ |
+
+Repository: https://github.com/calmsky2811/Akash-Ganga
 
 Future work: change-point shock timing (CUSUM/PELT), peaks-over-threshold EVT thresholds, a convolutional or sequence autoencoder, cross-cycle train/test splits, and a published SIR list for independent SIR validation.
 
