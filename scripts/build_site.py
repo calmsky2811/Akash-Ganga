@@ -369,8 +369,9 @@ summary { font-weight: 600; cursor: pointer; font-size: 0.95rem; }
   <section id="nulls">
     <h2>Is it better than chance?</h2>
     <p class="sec-lead">
-      Could chance produce the same catalogue? We resample 1,000 random interval sets with identical durations —
-      once uniformly (Null U) and once keeping each year's count fixed (Null Y, the primary test, since storms cluster in active years).
+      Could chance produce the same catalogue? We test this by drawing 1,000 random sets of intervals
+      with the same lengths as ours — once completely at random, and once keeping each year's count fixed
+      (the fairer test, since storms cluster in active years).
     </p>
     <div class="card">
       <div id="nullPlot" class="plot-box" style="min-height:540px;" aria-label="Null baseline histograms"></div>
@@ -442,19 +443,19 @@ summary { font-weight: 600; cursor: pointer; font-size: 0.95rem; }
     <h2>How it works</h2>
     <details open>
       <summary>1 · Data &amp; cleaning</summary>
-      <p>NASA OMNI2 hourly data (2010–2022, 113,952 rows, SHA-256 verified against SPDF). Physically impossible values only are masked; real extremes stay. Short gaps ≤ 3 h are linearly interpolated (0.13% of hours). Derived: log10(Np), log10(Tp), Pdyn, piecewise Lopez &amp; Freeman Tex, Tp/Tex, and southward VBs.</p>
+      <p>We start from NASA OMNI2 hourly measurements, 2010–2022 — 113,952 rows, verified against the archive checksum. Only physically impossible values are removed; real extremes are kept. Gaps of 3 h or less are linearly interpolated (0.13% of hours). From the raw parameters we derive log-density, log-temperature, dynamic pressure, expected temperature, and a proxy for the southward electric field that drives reconnection.</p>
     </details>
     <details>
       <summary>2 · Five detectors, one vote</summary>
-      <p>Statistical detector uses a 27-day (648 h) rolling median/MAD robust z-score (k=2 ≥ 2.5, 1-h jump ≥ 5, or Bz &lt; −10 nT). Four unsupervised ML models (Isolation Forest, LOF k=200, MCD, tanh Autoencoder) are fit on <strong>train (2010–2016) only</strong> using level features (confirmed by train-only ablation). Ensemble = vote ≥ 2 of 5.</p>
+      <p>The statistical detector flags hours where 2 or more parameters sit far from their own 27-day rolling baseline (robust z-score), plus sudden 1-hour jumps and strongly southward field. Four unsupervised ML models — Isolation Forest, LOF, MCD, and a small autoencoder — each learn what "normal" looks like from the <strong>train years 2010–2016 only</strong>. An hour counts as anomalous when at least 2 of the 5 detectors agree.</p>
     </details>
     <details>
       <summary>3 · Labels &amp; storm response</summary>
-      <p>Transparent additive evidence rules classify ICMEs, shock-driven ICMEs, HSS, SIR/CIR, and isolated shocks. Geoeffectiveness checks min Dst in [start, end + 12 h] ≤ −50 nT (intense ≤ −100 nT). As shown by the null baselines, ICME tagging is strongly informative while SIR/CIR and HSS rules are weakly informative on their own.</p>
+      <p>A set of transparent, evidence-printing rules labels each interval as ICME, shock-driven ICME, high-speed stream, SIR/CIR, isolated shock, or unclassified. An interval counts as geoeffective if the deepest Dst reading within it (plus a 12 h lag for the ring current) reaches −50 nT or lower. The chance tests below show the ICME labels are strongly informative, while the stream-type labels are weaker — we say so rather than oversell them.</p>
     </details>
     <details>
       <summary>Limitations</summary>
-      <p>Hourly resolution blurs shock ramps; OMNI bow-shock propagation has ~hour timing uncertainty; Richardson–Cane ICME catalogue is incomplete (so recall and precision-proxy are lower bounds); post-2020 Dst may be provisional; 27-day recurrence has a ~74% chance rate in active years.</p>
+      <p>Hourly resolution blurs shock ramps; OMNI is propagated to the bow shock, so timing carries ~hour uncertainty; the ICME catalogue is incomplete, so recall and precision figures are lower bounds; post-2020 Dst may be provisional; and the 27-day recurrence flag has a ~74% chance-coincidence rate in active years.</p>
     </details>
   </section>
 
