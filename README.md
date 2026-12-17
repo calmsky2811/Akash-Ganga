@@ -2,7 +2,7 @@
 
 by Akash. Detects unusual intervals in hourly solar-wind data (NASA OMNI2, 2010–2022) using a statistical detector and four unsupervised ML detectors, builds a classified catalogue of anomalies, and scores each interval for geoeffectiveness against the Dst index. The code package and CLI are named `heliowatch`.
 
-Live demo: https://calmsky2811.github.io/Akash-Ganga/site/ · Report: [report.pdf](report/report.pdf)
+Live demo: https://calmsky2811.github.io/Akash-Ganga/site/ · Report: [report.pdf](report/report.pdf) · Submission: [submission.pdf](report/submission.pdf)
 
 ## Results at a glance
 
